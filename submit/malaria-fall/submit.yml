@@ -1,0 +1,6 @@
+name: malaria
+files:
+    required:
+        - pandas_advanced.ipynb
+        - os_and_pil.ipynb
+        - malaria_exploration.ipynb
