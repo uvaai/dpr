@@ -104,9 +104,10 @@ Module 6 [7/12/26]:
 #        Submit: /submit/scraping-2
 
 Practice Exam:
+    Overview: /exam
     Exam: https://uvaai.github.io/dpr-exam/practice/exam.html
-    More practice: https://uvaai.github.io/dpr-exam/more_practice/index.html
-    Even more practice: https://uvaai.github.io/dpr-exam/practice2/exam.html
+    # More practice: https://uvaai.github.io/dpr-exam/more_practice/index.html
+    # Even more practice: https://uvaai.github.io/dpr-exam/practice2/exam.html
 
 Exam:
     Exam: https://uvaai.github.io/dpr-exam/exam/exam.html
