@@ -1,0 +1,1428 @@
+
+
+name: extra_practice
+exam: true
+buttons:
+    "Checkpy OOP": |
+            from checkpy.interactive import testOffline
+            testOffline("extra_practice_oop", "/home/pyodide", multiprocessing=False, silentMode=False)
+            print("\nend tests!")
+    "Checkpy Pandas": |
+            from checkpy.interactive import testOffline
+            testOffline("extra_practice_pandas", "/home/pyodide", multiprocessing=False, silentMode=False)
+            print("\nend tests!")
+    "Checkpy built-ins": |
+            from checkpy.interactive import testOffline
+            testOffline("extra_practice_bi", "/home/pyodide", multiprocessing=False, silentMode=False)
+            print("\nend tests!")
+check:
+    tool: checkpy
+    repo: uvaai/exam-tests
+    args: extra_practice_oop extra_practice_pandas extra_practice_bi
+files:
+    required:
+        'extra_practice_oop.py': |
+            # DPR | Additional practice | Part 1: OOP
+            # Name: ...
+
+            # YOUR SOLUTIONS HERE
+
+            # END SOLUTION
+
+            # Code you can use to test your classes.
+            if __name__ == "__main__" and "Movie" in globals():
+                # Movie
+                luca = Movie("Luca", 95, "Enrico Casarosa")
+                print(luca.name)
+                print(luca.duration)
+                print(luca.director)
+
+                if "Watchlist" in globals():
+                    watchlist = Watchlist()
+                    if hasattr(watchlist, "add_movies"):
+                        # Watchlist
+                        watchlist.add_movies([
+                            Movie("Pulp Fiction", 154, "Quentin Tarantino"),
+                            Movie("Barry Lyndon", 185, "Stanley Kubrick"),
+                            luca,
+                            Movie("Gone with the Wind", 238, "Victor Fleming")
+                        ])
+                        watchlist.add_movies([
+                            Movie("Volver", 121, "Pedro Almodóvar"),
+                            Movie("The Shining", 115, "Stanley Kubrick")
+                        ])
+                        if hasattr(watchlist, "print_status"):
+                            watchlist.print_status()
+                            print()
+
+                        if hasattr(watchlist, "watch_movie"):
+                            watchlist.watch_movie("Volver")
+                            watchlist.watch_movie("Luca")
+                            if hasattr(watchlist, "print_status"):
+                                watchlist.print_status()
+
+                            # Duration
+                            if hasattr(watchlist, "total_duration_to_watch"):
+                                print(watchlist.total_duration_to_watch())
+                            if hasattr(watchlist, "total_duration_watched"):
+                                print(watchlist.total_duration_watched())
+
+        'extra_practice_pandas.py': |
+            # DPR | Additional practice | Part 2: Pandas
+            # Name: ...
+
+            import pandas as pd
+
+            # YOUR SOLUTIONS HERE
+
+            # END SOLUTION
+
+            # Main code. You do not need to change this part.
+            if __name__ == "__main__" and "load_penguins" in globals():
+                # Exercise 1
+                df = load_penguins("penguins.csv")
+                print(df.shape)
+                print(df.head().to_string())
+
+                if "known_sex" in globals():
+                    # Exercise 2
+                    penguins = known_sex(df.copy())
+                    print(penguins.shape)
+
+                    if "heaviest_penguin" in globals():
+                        # Exercise 3
+                        species, island, mass = heaviest_penguin(penguins.copy())
+                        print(f"The heaviest penguin is a {species} from {island}, weighing {mass:g} grams.")
+
+                    if "highest_bill_ratios" in globals():
+                        # Exercise 4
+                        result = highest_bill_ratios(penguins.copy())
+                        print(result[["bill_length_mm", "bill_depth_mm", "bill_ratio"]].to_string())
+
+                    if "species_averages" in globals():
+                        # Exercise 5
+                        print(species_averages(penguins.copy()))
+
+        'extra_practice_bi.py': |
+            # DPR | Additional practice | Part 3: Built-in data structures
+            # Name: ...
+
+            # YOUR SOLUTIONS HERE
+
+            # END SOLUTION
+
+            # Code you can use for testing below
+            if __name__ == "__main__":
+                music_library = {
+                    "The Beatles": {
+                        "Abbey Road": {
+                            "year": 1969,
+                            "tracks": [
+                                ("Come Together", 260),
+                                ("Something", 179),
+                                ("Oh! Darling", 206)
+                            ]
+                        },
+                        "Revolver": {
+                            "year": 1966,
+                            "tracks": [
+                                ("Taxman", 159),
+                                ("Eleanor Rigby", 128),
+                                ("Tomorrow Never Knows", 178)
+                            ]
+                        }
+                    },
+                    "Pink Floyd": {
+                        "The Dark Side of the Moon": {
+                            "year": 1973,
+                            "tracks": [
+                                ("Speak to Me", 67),
+                                ("Time", 424),
+                                ("Us and Them", 469)
+                            ]
+                        },
+                        "The Wall": {
+                            "year": 1979,
+                            "tracks": [
+                                ("Another Brick in the Wall Pt.2", 240),
+                                ("Comfortably Numb", 383)
+                            ]
+                        }
+                    }
+                }
+
+                if "hipster_search" in globals():
+                    # Exercise 1
+                    hipster_search(music_library, "ABBA")
+                    hipster_search(music_library, "The Beatles")
+
+                if "list_all_tracks" in globals():
+                    # Exercise 2
+                    all_tracks = list_all_tracks(music_library)
+                    print(f"There are {len(all_tracks)} tracks in our library:")
+                    for track in all_tracks:
+                        print(track)
+
+                if "longest_track" in globals():
+                    # Exercise 3
+                    artist, album, title, length = longest_track(music_library)
+                    print(f"The longest track is by {artist}.")
+                    print(f"It lasts {length} seconds and is titled '{title}'.")
+
+                if "add_new_track" in globals():
+                    # Exercise 4
+                    add_new_track(music_library, "ABBA", "Arrival", "Dancing Queen", 230)
+                    add_new_track(music_library, "The Beatles", "Help!", "Yesterday", 125)
+                    add_new_track(music_library, "The Beatles", "Revolver", "Good Day Sunshine", 129)
+                    if "list_all_tracks" in globals():
+                        print(len(list_all_tracks(music_library)))
+
+                    add_new_track(music_library, "The Beatles", "Revolver", "Good Day Sunshine", 130)
+                    if "list_all_tracks" in globals():
+                        print(len(list_all_tracks(music_library)))
+
+        'draft.py': |
+            # This file will be ignored by us. You can use this as a canvas
+            # for drafts and test out code fragments.
+
+        'penguins.csv': |
+            "rowid","species","island","bill_length_mm","bill_depth_mm","flipper_length_mm","body_mass_g","sex","year"
+            "1","Adelie","Torgersen",39.1,18.7,181,3750,"male",2007
+            "2","Adelie","Torgersen",39.5,17.4,186,3800,"female",2007
+            "3","Adelie","Torgersen",40.3,18,195,3250,"female",2007
+            "4","Adelie","Torgersen",NA,NA,NA,NA,NA,2007
+            "5","Adelie","Torgersen",36.7,19.3,193,3450,"female",2007
+            "6","Adelie","Torgersen",39.3,20.6,190,3650,"male",2007
+            "7","Adelie","Torgersen",38.9,17.8,181,3625,"female",2007
+            "8","Adelie","Torgersen",39.2,19.6,195,4675,"male",2007
+            "9","Adelie","Torgersen",34.1,18.1,193,3475,NA,2007
+            "10","Adelie","Torgersen",42,20.2,190,4250,NA,2007
+            "11","Adelie","Torgersen",37.8,17.1,186,3300,NA,2007
+            "12","Adelie","Torgersen",37.8,17.3,180,3700,NA,2007
+            "13","Adelie","Torgersen",41.1,17.6,182,3200,"female",2007
+            "14","Adelie","Torgersen",38.6,21.2,191,3800,"male",2007
+            "15","Adelie","Torgersen",34.6,21.1,198,4400,"male",2007
+            "16","Adelie","Torgersen",36.6,17.8,185,3700,"female",2007
+            "17","Adelie","Torgersen",38.7,19,195,3450,"female",2007
+            "18","Adelie","Torgersen",42.5,20.7,197,4500,"male",2007
+            "19","Adelie","Torgersen",34.4,18.4,184,3325,"female",2007
+            "20","Adelie","Torgersen",46,21.5,194,4200,"male",2007
+            "21","Adelie","Biscoe",37.8,18.3,174,3400,"female",2007
+            "22","Adelie","Biscoe",37.7,18.7,180,3600,"male",2007
+            "23","Adelie","Biscoe",35.9,19.2,189,3800,"female",2007
+            "24","Adelie","Biscoe",38.2,18.1,185,3950,"male",2007
+            "25","Adelie","Biscoe",38.8,17.2,180,3800,"male",2007
+            "26","Adelie","Biscoe",35.3,18.9,187,3800,"female",2007
+            "27","Adelie","Biscoe",40.6,18.6,183,3550,"male",2007
+            "28","Adelie","Biscoe",40.5,17.9,187,3200,"female",2007
+            "29","Adelie","Biscoe",37.9,18.6,172,3150,"female",2007
+            "30","Adelie","Biscoe",40.5,18.9,180,3950,"male",2007
+            "31","Adelie","Dream",39.5,16.7,178,3250,"female",2007
+            "32","Adelie","Dream",37.2,18.1,178,3900,"male",2007
+            "33","Adelie","Dream",39.5,17.8,188,3300,"female",2007
+            "34","Adelie","Dream",40.9,18.9,184,3900,"male",2007
+            "35","Adelie","Dream",36.4,17,195,3325,"female",2007
+            "36","Adelie","Dream",39.2,21.1,196,4150,"male",2007
+            "37","Adelie","Dream",38.8,20,190,3950,"male",2007
+            "38","Adelie","Dream",42.2,18.5,180,3550,"female",2007
+            "39","Adelie","Dream",37.6,19.3,181,3300,"female",2007
+            "40","Adelie","Dream",39.8,19.1,184,4650,"male",2007
+            "41","Adelie","Dream",36.5,18,182,3150,"female",2007
+            "42","Adelie","Dream",40.8,18.4,195,3900,"male",2007
+            "43","Adelie","Dream",36,18.5,186,3100,"female",2007
+            "44","Adelie","Dream",44.1,19.7,196,4400,"male",2007
+            "45","Adelie","Dream",37,16.9,185,3000,"female",2007
+            "46","Adelie","Dream",39.6,18.8,190,4600,"male",2007
+            "47","Adelie","Dream",41.1,19,182,3425,"male",2007
+            "48","Adelie","Dream",37.5,18.9,179,2975,NA,2007
+            "49","Adelie","Dream",36,17.9,190,3450,"female",2007
+            "50","Adelie","Dream",42.3,21.2,191,4150,"male",2007
+            "51","Adelie","Biscoe",39.6,17.7,186,3500,"female",2008
+            "52","Adelie","Biscoe",40.1,18.9,188,4300,"male",2008
+            "53","Adelie","Biscoe",35,17.9,190,3450,"female",2008
+            "54","Adelie","Biscoe",42,19.5,200,4050,"male",2008
+            "55","Adelie","Biscoe",34.5,18.1,187,2900,"female",2008
+            "56","Adelie","Biscoe",41.4,18.6,191,3700,"male",2008
+            "57","Adelie","Biscoe",39,17.5,186,3550,"female",2008
+            "58","Adelie","Biscoe",40.6,18.8,193,3800,"male",2008
+            "59","Adelie","Biscoe",36.5,16.6,181,2850,"female",2008
+            "60","Adelie","Biscoe",37.6,19.1,194,3750,"male",2008
+            "61","Adelie","Biscoe",35.7,16.9,185,3150,"female",2008
+            "62","Adelie","Biscoe",41.3,21.1,195,4400,"male",2008
+            "63","Adelie","Biscoe",37.6,17,185,3600,"female",2008
+            "64","Adelie","Biscoe",41.1,18.2,192,4050,"male",2008
+            "65","Adelie","Biscoe",36.4,17.1,184,2850,"female",2008
+            "66","Adelie","Biscoe",41.6,18,192,3950,"male",2008
+            "67","Adelie","Biscoe",35.5,16.2,195,3350,"female",2008
+            "68","Adelie","Biscoe",41.1,19.1,188,4100,"male",2008
+            "69","Adelie","Torgersen",35.9,16.6,190,3050,"female",2008
+            "70","Adelie","Torgersen",41.8,19.4,198,4450,"male",2008
+            "71","Adelie","Torgersen",33.5,19,190,3600,"female",2008
+            "72","Adelie","Torgersen",39.7,18.4,190,3900,"male",2008
+            "73","Adelie","Torgersen",39.6,17.2,196,3550,"female",2008
+            "74","Adelie","Torgersen",45.8,18.9,197,4150,"male",2008
+            "75","Adelie","Torgersen",35.5,17.5,190,3700,"female",2008
+            "76","Adelie","Torgersen",42.8,18.5,195,4250,"male",2008
+            "77","Adelie","Torgersen",40.9,16.8,191,3700,"female",2008
+            "78","Adelie","Torgersen",37.2,19.4,184,3900,"male",2008
+            "79","Adelie","Torgersen",36.2,16.1,187,3550,"female",2008
+            "80","Adelie","Torgersen",42.1,19.1,195,4000,"male",2008
+            "81","Adelie","Torgersen",34.6,17.2,189,3200,"female",2008
+            "82","Adelie","Torgersen",42.9,17.6,196,4700,"male",2008
+            "83","Adelie","Torgersen",36.7,18.8,187,3800,"female",2008
+            "84","Adelie","Torgersen",35.1,19.4,193,4200,"male",2008
+            "85","Adelie","Dream",37.3,17.8,191,3350,"female",2008
+            "86","Adelie","Dream",41.3,20.3,194,3550,"male",2008
+            "87","Adelie","Dream",36.3,19.5,190,3800,"male",2008
+            "88","Adelie","Dream",36.9,18.6,189,3500,"female",2008
+            "89","Adelie","Dream",38.3,19.2,189,3950,"male",2008
+            "90","Adelie","Dream",38.9,18.8,190,3600,"female",2008
+            "91","Adelie","Dream",35.7,18,202,3550,"female",2008
+            "92","Adelie","Dream",41.1,18.1,205,4300,"male",2008
+            "93","Adelie","Dream",34,17.1,185,3400,"female",2008
+            "94","Adelie","Dream",39.6,18.1,186,4450,"male",2008
+            "95","Adelie","Dream",36.2,17.3,187,3300,"female",2008
+            "96","Adelie","Dream",40.8,18.9,208,4300,"male",2008
+            "97","Adelie","Dream",38.1,18.6,190,3700,"female",2008
+            "98","Adelie","Dream",40.3,18.5,196,4350,"male",2008
+            "99","Adelie","Dream",33.1,16.1,178,2900,"female",2008
+            "100","Adelie","Dream",43.2,18.5,192,4100,"male",2008
+            "101","Adelie","Biscoe",35,17.9,192,3725,"female",2009
+            "102","Adelie","Biscoe",41,20,203,4725,"male",2009
+            "103","Adelie","Biscoe",37.7,16,183,3075,"female",2009
+            "104","Adelie","Biscoe",37.8,20,190,4250,"male",2009
+            "105","Adelie","Biscoe",37.9,18.6,193,2925,"female",2009
+            "106","Adelie","Biscoe",39.7,18.9,184,3550,"male",2009
+            "107","Adelie","Biscoe",38.6,17.2,199,3750,"female",2009
+            "108","Adelie","Biscoe",38.2,20,190,3900,"male",2009
+            "109","Adelie","Biscoe",38.1,17,181,3175,"female",2009
+            "110","Adelie","Biscoe",43.2,19,197,4775,"male",2009
+            "111","Adelie","Biscoe",38.1,16.5,198,3825,"female",2009
+            "112","Adelie","Biscoe",45.6,20.3,191,4600,"male",2009
+            "113","Adelie","Biscoe",39.7,17.7,193,3200,"female",2009
+            "114","Adelie","Biscoe",42.2,19.5,197,4275,"male",2009
+            "115","Adelie","Biscoe",39.6,20.7,191,3900,"female",2009
+            "116","Adelie","Biscoe",42.7,18.3,196,4075,"male",2009
+            "117","Adelie","Torgersen",38.6,17,188,2900,"female",2009
+            "118","Adelie","Torgersen",37.3,20.5,199,3775,"male",2009
+            "119","Adelie","Torgersen",35.7,17,189,3350,"female",2009
+            "120","Adelie","Torgersen",41.1,18.6,189,3325,"male",2009
+            "121","Adelie","Torgersen",36.2,17.2,187,3150,"female",2009
+            "122","Adelie","Torgersen",37.7,19.8,198,3500,"male",2009
+            "123","Adelie","Torgersen",40.2,17,176,3450,"female",2009
+            "124","Adelie","Torgersen",41.4,18.5,202,3875,"male",2009
+            "125","Adelie","Torgersen",35.2,15.9,186,3050,"female",2009
+            "126","Adelie","Torgersen",40.6,19,199,4000,"male",2009
+            "127","Adelie","Torgersen",38.8,17.6,191,3275,"female",2009
+            "128","Adelie","Torgersen",41.5,18.3,195,4300,"male",2009
+            "129","Adelie","Torgersen",39,17.1,191,3050,"female",2009
+            "130","Adelie","Torgersen",44.1,18,210,4000,"male",2009
+            "131","Adelie","Torgersen",38.5,17.9,190,3325,"female",2009
+            "132","Adelie","Torgersen",43.1,19.2,197,3500,"male",2009
+            "133","Adelie","Dream",36.8,18.5,193,3500,"female",2009
+            "134","Adelie","Dream",37.5,18.5,199,4475,"male",2009
+            "135","Adelie","Dream",38.1,17.6,187,3425,"female",2009
+            "136","Adelie","Dream",41.1,17.5,190,3900,"male",2009
+            "137","Adelie","Dream",35.6,17.5,191,3175,"female",2009
+            "138","Adelie","Dream",40.2,20.1,200,3975,"male",2009
+            "139","Adelie","Dream",37,16.5,185,3400,"female",2009
+            "140","Adelie","Dream",39.7,17.9,193,4250,"male",2009
+            "141","Adelie","Dream",40.2,17.1,193,3400,"female",2009
+            "142","Adelie","Dream",40.6,17.2,187,3475,"male",2009
+            "143","Adelie","Dream",32.1,15.5,188,3050,"female",2009
+            "144","Adelie","Dream",40.7,17,190,3725,"male",2009
+            "145","Adelie","Dream",37.3,16.8,192,3000,"female",2009
+            "146","Adelie","Dream",39,18.7,185,3650,"male",2009
+            "147","Adelie","Dream",39.2,18.6,190,4250,"male",2009
+            "148","Adelie","Dream",36.6,18.4,184,3475,"female",2009
+            "149","Adelie","Dream",36,17.8,195,3450,"female",2009
+            "150","Adelie","Dream",37.8,18.1,193,3750,"male",2009
+            "151","Adelie","Dream",36,17.1,187,3700,"female",2009
+            "152","Adelie","Dream",41.5,18.5,201,4000,"male",2009
+            "153","Gentoo","Biscoe",46.1,13.2,211,4500,"female",2007
+            "154","Gentoo","Biscoe",50,16.3,230,5700,"male",2007
+            "155","Gentoo","Biscoe",48.7,14.1,210,4450,"female",2007
+            "156","Gentoo","Biscoe",50,15.2,218,5700,"male",2007
+            "157","Gentoo","Biscoe",47.6,14.5,215,5400,"male",2007
+            "158","Gentoo","Biscoe",46.5,13.5,210,4550,"female",2007
+            "159","Gentoo","Biscoe",45.4,14.6,211,4800,"female",2007
+            "160","Gentoo","Biscoe",46.7,15.3,219,5200,"male",2007
+            "161","Gentoo","Biscoe",43.3,13.4,209,4400,"female",2007
+            "162","Gentoo","Biscoe",46.8,15.4,215,5150,"male",2007
+            "163","Gentoo","Biscoe",40.9,13.7,214,4650,"female",2007
+            "164","Gentoo","Biscoe",49,16.1,216,5550,"male",2007
+            "165","Gentoo","Biscoe",45.5,13.7,214,4650,"female",2007
+            "166","Gentoo","Biscoe",48.4,14.6,213,5850,"male",2007
+            "167","Gentoo","Biscoe",45.8,14.6,210,4200,"female",2007
+            "168","Gentoo","Biscoe",49.3,15.7,217,5850,"male",2007
+            "169","Gentoo","Biscoe",42,13.5,210,4150,"female",2007
+            "170","Gentoo","Biscoe",49.2,15.2,221,6300,"male",2007
+            "171","Gentoo","Biscoe",46.2,14.5,209,4800,"female",2007
+            "172","Gentoo","Biscoe",48.7,15.1,222,5350,"male",2007
+            "173","Gentoo","Biscoe",50.2,14.3,218,5700,"male",2007
+            "174","Gentoo","Biscoe",45.1,14.5,215,5000,"female",2007
+            "175","Gentoo","Biscoe",46.5,14.5,213,4400,"female",2007
+            "176","Gentoo","Biscoe",46.3,15.8,215,5050,"male",2007
+            "177","Gentoo","Biscoe",42.9,13.1,215,5000,"female",2007
+            "178","Gentoo","Biscoe",46.1,15.1,215,5100,"male",2007
+            "179","Gentoo","Biscoe",44.5,14.3,216,4100,NA,2007
+            "180","Gentoo","Biscoe",47.8,15,215,5650,"male",2007
+            "181","Gentoo","Biscoe",48.2,14.3,210,4600,"female",2007
+            "182","Gentoo","Biscoe",50,15.3,220,5550,"male",2007
+            "183","Gentoo","Biscoe",47.3,15.3,222,5250,"male",2007
+            "184","Gentoo","Biscoe",42.8,14.2,209,4700,"female",2007
+            "185","Gentoo","Biscoe",45.1,14.5,207,5050,"female",2007
+            "186","Gentoo","Biscoe",59.6,17,230,6050,"male",2007
+            "187","Gentoo","Biscoe",49.1,14.8,220,5150,"female",2008
+            "188","Gentoo","Biscoe",48.4,16.3,220,5400,"male",2008
+            "189","Gentoo","Biscoe",42.6,13.7,213,4950,"female",2008
+            "190","Gentoo","Biscoe",44.4,17.3,219,5250,"male",2008
+            "191","Gentoo","Biscoe",44,13.6,208,4350,"female",2008
+            "192","Gentoo","Biscoe",48.7,15.7,208,5350,"male",2008
+            "193","Gentoo","Biscoe",42.7,13.7,208,3950,"female",2008
+            "194","Gentoo","Biscoe",49.6,16,225,5700,"male",2008
+            "195","Gentoo","Biscoe",45.3,13.7,210,4300,"female",2008
+            "196","Gentoo","Biscoe",49.6,15,216,4750,"male",2008
+            "197","Gentoo","Biscoe",50.5,15.9,222,5550,"male",2008
+            "198","Gentoo","Biscoe",43.6,13.9,217,4900,"female",2008
+            "199","Gentoo","Biscoe",45.5,13.9,210,4200,"female",2008
+            "200","Gentoo","Biscoe",50.5,15.9,225,5400,"male",2008
+            "201","Gentoo","Biscoe",44.9,13.3,213,5100,"female",2008
+            "202","Gentoo","Biscoe",45.2,15.8,215,5300,"male",2008
+            "203","Gentoo","Biscoe",46.6,14.2,210,4850,"female",2008
+            "204","Gentoo","Biscoe",48.5,14.1,220,5300,"male",2008
+            "205","Gentoo","Biscoe",45.1,14.4,210,4400,"female",2008
+            "206","Gentoo","Biscoe",50.1,15,225,5000,"male",2008
+            "207","Gentoo","Biscoe",46.5,14.4,217,4900,"female",2008
+            "208","Gentoo","Biscoe",45,15.4,220,5050,"male",2008
+            "209","Gentoo","Biscoe",43.8,13.9,208,4300,"female",2008
+            "210","Gentoo","Biscoe",45.5,15,220,5000,"male",2008
+            "211","Gentoo","Biscoe",43.2,14.5,208,4450,"female",2008
+            "212","Gentoo","Biscoe",50.4,15.3,224,5550,"male",2008
+            "213","Gentoo","Biscoe",45.3,13.8,208,4200,"female",2008
+            "214","Gentoo","Biscoe",46.2,14.9,221,5300,"male",2008
+            "215","Gentoo","Biscoe",45.7,13.9,214,4400,"female",2008
+            "216","Gentoo","Biscoe",54.3,15.7,231,5650,"male",2008
+            "217","Gentoo","Biscoe",45.8,14.2,219,4700,"female",2008
+            "218","Gentoo","Biscoe",49.8,16.8,230,5700,"male",2008
+            "219","Gentoo","Biscoe",46.2,14.4,214,4650,NA,2008
+            "220","Gentoo","Biscoe",49.5,16.2,229,5800,"male",2008
+            "221","Gentoo","Biscoe",43.5,14.2,220,4700,"female",2008
+            "222","Gentoo","Biscoe",50.7,15,223,5550,"male",2008
+            "223","Gentoo","Biscoe",47.7,15,216,4750,"female",2008
+            "224","Gentoo","Biscoe",46.4,15.6,221,5000,"male",2008
+            "225","Gentoo","Biscoe",48.2,15.6,221,5100,"male",2008
+            "226","Gentoo","Biscoe",46.5,14.8,217,5200,"female",2008
+            "227","Gentoo","Biscoe",46.4,15,216,4700,"female",2008
+            "228","Gentoo","Biscoe",48.6,16,230,5800,"male",2008
+            "229","Gentoo","Biscoe",47.5,14.2,209,4600,"female",2008
+            "230","Gentoo","Biscoe",51.1,16.3,220,6000,"male",2008
+            "231","Gentoo","Biscoe",45.2,13.8,215,4750,"female",2008
+            "232","Gentoo","Biscoe",45.2,16.4,223,5950,"male",2008
+            "233","Gentoo","Biscoe",49.1,14.5,212,4625,"female",2009
+            "234","Gentoo","Biscoe",52.5,15.6,221,5450,"male",2009
+            "235","Gentoo","Biscoe",47.4,14.6,212,4725,"female",2009
+            "236","Gentoo","Biscoe",50,15.9,224,5350,"male",2009
+            "237","Gentoo","Biscoe",44.9,13.8,212,4750,"female",2009
+            "238","Gentoo","Biscoe",50.8,17.3,228,5600,"male",2009
+            "239","Gentoo","Biscoe",43.4,14.4,218,4600,"female",2009
+            "240","Gentoo","Biscoe",51.3,14.2,218,5300,"male",2009
+            "241","Gentoo","Biscoe",47.5,14,212,4875,"female",2009
+            "242","Gentoo","Biscoe",52.1,17,230,5550,"male",2009
+            "243","Gentoo","Biscoe",47.5,15,218,4950,"female",2009
+            "244","Gentoo","Biscoe",52.2,17.1,228,5400,"male",2009
+            "245","Gentoo","Biscoe",45.5,14.5,212,4750,"female",2009
+            "246","Gentoo","Biscoe",49.5,16.1,224,5650,"male",2009
+            "247","Gentoo","Biscoe",44.5,14.7,214,4850,"female",2009
+            "248","Gentoo","Biscoe",50.8,15.7,226,5200,"male",2009
+            "249","Gentoo","Biscoe",49.4,15.8,216,4925,"male",2009
+            "250","Gentoo","Biscoe",46.9,14.6,222,4875,"female",2009
+            "251","Gentoo","Biscoe",48.4,14.4,203,4625,"female",2009
+            "252","Gentoo","Biscoe",51.1,16.5,225,5250,"male",2009
+            "253","Gentoo","Biscoe",48.5,15,219,4850,"female",2009
+            "254","Gentoo","Biscoe",55.9,17,228,5600,"male",2009
+            "255","Gentoo","Biscoe",47.2,15.5,215,4975,"female",2009
+            "256","Gentoo","Biscoe",49.1,15,228,5500,"male",2009
+            "257","Gentoo","Biscoe",47.3,13.8,216,4725,NA,2009
+            "258","Gentoo","Biscoe",46.8,16.1,215,5500,"male",2009
+            "259","Gentoo","Biscoe",41.7,14.7,210,4700,"female",2009
+            "260","Gentoo","Biscoe",53.4,15.8,219,5500,"male",2009
+            "261","Gentoo","Biscoe",43.3,14,208,4575,"female",2009
+            "262","Gentoo","Biscoe",48.1,15.1,209,5500,"male",2009
+            "263","Gentoo","Biscoe",50.5,15.2,216,5000,"female",2009
+            "264","Gentoo","Biscoe",49.8,15.9,229,5950,"male",2009
+            "265","Gentoo","Biscoe",43.5,15.2,213,4650,"female",2009
+            "266","Gentoo","Biscoe",51.5,16.3,230,5500,"male",2009
+            "267","Gentoo","Biscoe",46.2,14.1,217,4375,"female",2009
+            "268","Gentoo","Biscoe",55.1,16,230,5850,"male",2009
+            "269","Gentoo","Biscoe",44.5,15.7,217,4875,NA,2009
+            "270","Gentoo","Biscoe",48.8,16.2,222,6000,"male",2009
+            "271","Gentoo","Biscoe",47.2,13.7,214,4925,"female",2009
+            "272","Gentoo","Biscoe",NA,NA,NA,NA,NA,2009
+            "273","Gentoo","Biscoe",46.8,14.3,215,4850,"female",2009
+            "274","Gentoo","Biscoe",50.4,15.7,222,5750,"male",2009
+            "275","Gentoo","Biscoe",45.2,14.8,212,5200,"female",2009
+            "276","Gentoo","Biscoe",49.9,16.1,213,5400,"male",2009
+            "277","Chinstrap","Dream",46.5,17.9,192,3500,"female",2007
+            "278","Chinstrap","Dream",50,19.5,196,3900,"male",2007
+            "279","Chinstrap","Dream",51.3,19.2,193,3650,"male",2007
+            "280","Chinstrap","Dream",45.4,18.7,188,3525,"female",2007
+            "281","Chinstrap","Dream",52.7,19.8,197,3725,"male",2007
+            "282","Chinstrap","Dream",45.2,17.8,198,3950,"female",2007
+            "283","Chinstrap","Dream",46.1,18.2,178,3250,"female",2007
+            "284","Chinstrap","Dream",51.3,18.2,197,3750,"male",2007
+            "285","Chinstrap","Dream",46,18.9,195,4150,"female",2007
+            "286","Chinstrap","Dream",51.3,19.9,198,3700,"male",2007
+            "287","Chinstrap","Dream",46.6,17.8,193,3800,"female",2007
+            "288","Chinstrap","Dream",51.7,20.3,194,3775,"male",2007
+            "289","Chinstrap","Dream",47,17.3,185,3700,"female",2007
+            "290","Chinstrap","Dream",52,18.1,201,4050,"male",2007
+            "291","Chinstrap","Dream",45.9,17.1,190,3575,"female",2007
+            "292","Chinstrap","Dream",50.5,19.6,201,4050,"male",2007
+            "293","Chinstrap","Dream",50.3,20,197,3300,"male",2007
+            "294","Chinstrap","Dream",58,17.8,181,3700,"female",2007
+            "295","Chinstrap","Dream",46.4,18.6,190,3450,"female",2007
+            "296","Chinstrap","Dream",49.2,18.2,195,4400,"male",2007
+            "297","Chinstrap","Dream",42.4,17.3,181,3600,"female",2007
+            "298","Chinstrap","Dream",48.5,17.5,191,3400,"male",2007
+            "299","Chinstrap","Dream",43.2,16.6,187,2900,"female",2007
+            "300","Chinstrap","Dream",50.6,19.4,193,3800,"male",2007
+            "301","Chinstrap","Dream",46.7,17.9,195,3300,"female",2007
+            "302","Chinstrap","Dream",52,19,197,4150,"male",2007
+            "303","Chinstrap","Dream",50.5,18.4,200,3400,"female",2008
+            "304","Chinstrap","Dream",49.5,19,200,3800,"male",2008
+            "305","Chinstrap","Dream",46.4,17.8,191,3700,"female",2008
+            "306","Chinstrap","Dream",52.8,20,205,4550,"male",2008
+            "307","Chinstrap","Dream",40.9,16.6,187,3200,"female",2008
+            "308","Chinstrap","Dream",54.2,20.8,201,4300,"male",2008
+            "309","Chinstrap","Dream",42.5,16.7,187,3350,"female",2008
+            "310","Chinstrap","Dream",51,18.8,203,4100,"male",2008
+            "311","Chinstrap","Dream",49.7,18.6,195,3600,"male",2008
+            "312","Chinstrap","Dream",47.5,16.8,199,3900,"female",2008
+            "313","Chinstrap","Dream",47.6,18.3,195,3850,"female",2008
+            "314","Chinstrap","Dream",52,20.7,210,4800,"male",2008
+            "315","Chinstrap","Dream",46.9,16.6,192,2700,"female",2008
+            "316","Chinstrap","Dream",53.5,19.9,205,4500,"male",2008
+            "317","Chinstrap","Dream",49,19.5,210,3950,"male",2008
+            "318","Chinstrap","Dream",46.2,17.5,187,3650,"female",2008
+            "319","Chinstrap","Dream",50.9,19.1,196,3550,"male",2008
+            "320","Chinstrap","Dream",45.5,17,196,3500,"female",2008
+            "321","Chinstrap","Dream",50.9,17.9,196,3675,"female",2009
+            "322","Chinstrap","Dream",50.8,18.5,201,4450,"male",2009
+            "323","Chinstrap","Dream",50.1,17.9,190,3400,"female",2009
+            "324","Chinstrap","Dream",49,19.6,212,4300,"male",2009
+            "325","Chinstrap","Dream",51.5,18.7,187,3250,"male",2009
+            "326","Chinstrap","Dream",49.8,17.3,198,3675,"female",2009
+            "327","Chinstrap","Dream",48.1,16.4,199,3325,"female",2009
+            "328","Chinstrap","Dream",51.4,19,201,3950,"male",2009
+            "329","Chinstrap","Dream",45.7,17.3,193,3600,"female",2009
+            "330","Chinstrap","Dream",50.7,19.7,203,4050,"male",2009
+            "331","Chinstrap","Dream",42.5,17.3,187,3350,"female",2009
+            "332","Chinstrap","Dream",52.2,18.8,197,3450,"male",2009
+            "333","Chinstrap","Dream",45.2,16.6,191,3250,"female",2009
+            "334","Chinstrap","Dream",49.3,19.9,203,4050,"male",2009
+            "335","Chinstrap","Dream",50.2,18.8,202,3800,"male",2009
+            "336","Chinstrap","Dream",45.6,19.4,194,3525,"female",2009
+            "337","Chinstrap","Dream",51.9,19.5,206,3950,"male",2009
+            "338","Chinstrap","Dream",46.8,16.5,189,3650,"female",2009
+            "339","Chinstrap","Dream",45.7,17,195,3650,"female",2009
+            "340","Chinstrap","Dream",55.8,19.8,207,4000,"male",2009
+            "341","Chinstrap","Dream",43.5,18.1,202,3400,"female",2009
+            "342","Chinstrap","Dream",49.6,18.2,193,3775,"male",2009
+            "343","Chinstrap","Dream",50.8,19,210,4100,"male",2009
+            "344","Chinstrap","Dream",50.2,18.7,198,3775,"female",2009
+
+hidden_files:
+    required:
+        'extra_practice_oopTest.py': |
+            """Watchlist. The order follows the handout. Only require the constructors
+            needed for a test. Give each later method its own freshly populated lists.
+            """
+            from contextlib import redirect_stdout
+            from io import StringIO
+            from numbers import Real
+
+            from checkpy import getModule, passed, test
+
+
+            def check(ok, message):
+                if not ok:
+                    raise AssertionError(message)
+
+
+            def student_class(name):
+                wrapped = vars(getModule()).get(name)
+                check(wrapped is not None, f"The class {name} has not been defined yet.")
+                cls = getattr(wrapped, "_function", wrapped)
+                check(isinstance(cls, type), f"{name} should be a class.")
+                return cls
+
+
+            def method(w, name):
+                f = getattr(w, name, None)
+                check(callable(f), f"Define the method {name} in Watchlist.")
+                return f
+
+
+            def movies():
+                movie = student_class("Movie")
+                return [movie("Heat", 170, "Michael Mann"), movie("Up", 96, "Pete Docter"),
+                        movie("Up in the Air", 109, "Jason Reitman"), movie("Soul", 100, "Pete Docter")]
+
+
+            def prepared():
+                w = student_class("Watchlist")()
+                a, b, c, d = movies()
+                w.movies_to_watch.extend([c, b, a])
+                w.movies_watched.append(d)
+                return w, a, b, c, d
+
+
+            def same_movies(actual, expected, label):
+                check(isinstance(actual, list), f"{label} should be a list.")
+                check(len(actual) == len(expected), f"Check the number of movies in {label}. Expected {len(expected)}.")
+                for item, original in zip(actual, expected):
+                    if item is original:
+                        continue
+                    if getattr(item, "name", None) == original.name:
+                        raise AssertionError(f"'{original.name}' has the right name. Is it the original Movie instance?")
+                    if isinstance(item, str):
+                        raise AssertionError(f"Store Movie instances in {label}. You stored a string.")
+                    raise AssertionError(f"Check which movies are in {label} and their order. Expected '{original.name}' here.")
+
+
+            def snapshot(w):
+                return [[(id(m), m.name, m.duration, m.director) for m in group]
+                        for group in (w.movies_to_watch, w.movies_watched)]
+
+
+            @test(priority=1)
+            def test_movie():
+                """Movie stores the name, duration and director on each instance"""
+                a, b, c, d = movies()
+                for m, fields in [(a, ("Heat", 170, "Michael Mann")), (b, ("Up", 96, "Pete Docter"))]:
+                    for key, value in zip(("name", "duration", "director"), fields):
+                        check(hasattr(m, key), f"A Movie needs an attribute named {key}.")
+                        check(getattr(m, key) == value, f"Check the {key} stored on each Movie instance.")
+
+
+            @test(priority=2)
+            def test_watchlist():
+                """Watchlist starts with two empty lists of its own"""
+                cls = student_class("Watchlist")
+                one, two = cls(), cls()
+                for w in (one, two):
+                    for name in ("movies_to_watch", "movies_watched"):
+                        group = getattr(w, name, None)
+                        check(isinstance(group, list), f"A Watchlist needs a list named {name}.")
+                        check(not group, f"{name} should be empty at first.")
+                    check(w.movies_to_watch is not w.movies_watched, "The two attributes refer to the same list.")
+                check(len({id(one.movies_to_watch), id(one.movies_watched),
+                           id(two.movies_to_watch), id(two.movies_watched)}) == 4,
+                      "Two different watchlists share a list. Each watchlist needs its own lists.")
+
+
+            @passed(test_movie, test_watchlist, priority=3)
+            def test_add():
+                """add_movies adds the given Movie instances in the order received"""
+                w = student_class("Watchlist")()
+                add = method(w, "add_movies")
+                a, b, c, d = movies()
+                batch = [c, a]
+                result = add(batch)
+                if w.movies_to_watch and isinstance(w.movies_to_watch[0], list):
+                    raise AssertionError("The first item is a list. Each item should be one Movie.")
+                same_movies(w.movies_to_watch, [c, a], "movies_to_watch")
+                check(result is None, "add_movies should not return a value.")
+                check(add([d, b]) is None, "add_movies should not return a value.")
+                same_movies(w.movies_to_watch, [c, a, d, b], "movies_to_watch after the second call")
+                same_movies(batch, [c, a], "the original list of recommendations")
+                check(w.movies_watched == [], "New recommendations should all be in movies_to_watch.")
+                b.duration = 97
+                check(w.movies_to_watch[3].duration == 97, "A change to the original movie should be visible in the watchlist.")
+
+
+            @passed(test_movie, test_watchlist, priority=4)
+            def test_move():
+                """watch_movie moves just the requested movie to the end of movies_watched"""
+                w, a, b, c, d = prepared()
+                watch = method(w, "watch_movie")
+                check(watch("Up") is None, "watch_movie should not return a value.")
+                if any(m is b for m in w.movies_to_watch) and any(m is b for m in w.movies_watched):
+                    raise AssertionError("'Up' is now in both lists. A watched movie should be in movies_watched only.")
+                same_movies(w.movies_to_watch, [c, a], "movies_to_watch")
+                same_movies(w.movies_watched, [d, b], "movies_watched")
+                check(watch("Up in the Air") is None, "watch_movie should not return a value.")
+                same_movies(w.movies_to_watch, [a], "movies_to_watch")
+                same_movies(w.movies_watched, [d, b, c], "movies_watched")
+                check((b.name, b.duration, b.director) == ("Up", 96, "Pete Docter"),
+                      "Moving a movie should leave its details unchanged.")
+
+
+            @passed(test_move, priority=5)
+            def test_missing():
+                """watch_movie leaves both lists alone for an unknown or already watched movie"""
+                w, a, b, c, d = prepared()
+                for name in ("Soul", "heat", "Jaws"):
+                    before = snapshot(w)
+                    try:
+                        result = w.watch_movie(name)
+                    except (ValueError, KeyError, IndexError, StopIteration):
+                        raise AssertionError(f"'{name}' is not in movies_to_watch. Leave both lists unchanged.") from None
+                    check(snapshot(w) == before, f"'{name}' is not in movies_to_watch. Check that both lists stay unchanged.")
+                    check(result is None, "watch_movie should not return a value if the movie cannot be found.")
+
+
+            @passed(test_movie, test_watchlist, priority=6)
+            def test_status():
+                """print_status prints the names on two lines, even for an empty list"""
+                w, a, b, c, d = prepared()
+                for todo, done in [([c, b, a], [d]), ([], [b, a]), ([a], []), ([], [])]:
+                    w.movies_to_watch, w.movies_watched = todo.copy(), done.copy()
+                    before = snapshot(w)
+                    output = StringIO()
+                    with redirect_stdout(output):
+                        value = method(w, "print_status")()
+                    lines = [line.strip() for line in output.getvalue().splitlines() if line.strip()]
+                    check(len(lines) == 2, "Print two lines, including a heading for each empty list.")
+                    for line, label, group in zip(lines, ("Still to watch:", "Already watched:"), (todo, done)):
+                        check(line.startswith(label), f"Start this line with '{label}'.")
+                        names = [s.strip() for s in line[len(label):].split(",")] if line[len(label):].strip() else []
+                        expected = [m.name for m in group]
+                        example = (label + " " + ", ".join(expected)).rstrip()
+                        check(names == expected, f"Check the names and commas. Expected '{example}'.")
+                    check(value is None, "print_status should print the two lines and return no value.")
+                    check(snapshot(w) == before, "Printing the status should leave both lists and the movies unchanged.")
+
+
+            def check_minutes(name, pending):
+                w, a, b, c, d = prepared()
+                duration = method(w, name)
+                for todo, done in [([a, b], [c, d]), ([], [a, b]), ([d, b, a], []), ([], [])]:
+                    w.movies_to_watch, w.movies_watched = todo.copy(), done.copy()
+                    before = snapshot(w)
+                    expected = sum(m.duration for m in (todo if pending else done))
+                    value = duration()
+                    check(isinstance(value, Real) and not isinstance(value, bool), f"{name} should return a number of minutes.")
+                    check(value == expected, f"With {[m.duration for m in todo]} minutes left and {[m.duration for m in done]} watched, {name} should return {expected}.")
+                    check(snapshot(w) == before, "Calculating a duration should leave both lists and the movies unchanged.")
+
+
+            @passed(test_movie, test_watchlist, priority=7)
+            def test_to_watch():
+                """total_duration_to_watch returns the number of minutes still to watch"""
+                check_minutes("total_duration_to_watch", True)
+
+
+            @passed(test_movie, test_watchlist, priority=8)
+            def test_watched():
+                """total_duration_watched returns the number of minutes already watched"""
+                check_minutes("total_duration_watched", False)
+
+        'extra_practice_pandasTest.py': |
+            """Penguins. Use independent copies of real rows, including non-consecutive labels."""
+            from numbers import Real
+            from pathlib import Path
+            from tempfile import TemporaryDirectory
+
+            from checkpy import getModule, test
+            import pandas as pd
+
+
+            def check(ok, message):
+                if not ok:
+                    raise AssertionError(message)
+
+
+            def function(name):
+                wrapped = vars(getModule()).get(name)
+                check(callable(wrapped), f"The function {name} has not been defined yet.")
+                # Call the original function to avoid printing an entire table in an error.
+                return getattr(wrapped, "_function", wrapped)
+
+
+            def original():
+                return pd.read_csv(Path(__file__).with_name("extra_practice_reference.csv"), index_col="rowid")
+
+
+            def tables():
+                df = original()
+                clean = df[df.sex.notna()]
+                yield clean.copy()
+                yield clean[clean.island == "Dream"].iloc[::-1].copy()
+                yield clean[clean.year == 2008].copy()
+                yield clean[clean.island == "Torgersen"].copy()
+
+
+            def compare_columns(actual, expected):
+                for col in expected:
+                    try:
+                        pd.testing.assert_series_equal(actual[col], expected[col], check_names=False,
+                                                       check_dtype=False, check_exact=False, rtol=1e-7, atol=1e-6)
+                    except (AssertionError, TypeError):
+                        raise AssertionError(f"Check the values in '{col}'.") from None
+
+
+            def frame(result, name):
+                check(isinstance(result, pd.DataFrame), f"{name} should return a DataFrame.")
+                check(result.columns.is_unique, "Check the column names. Some columns occur more than once.")
+
+
+            def check_load(result, expected):
+                frame(result, "load_penguins")
+                if len(result.columns) == 1:
+                    raise AssertionError("The fields ended up in one column. Check how they are separated.")
+                if "rowid" in result.columns:
+                    raise AssertionError("'rowid' is still a regular column. Use it as the index.")
+                check(result.index.name == "rowid", "The index should be named 'rowid'.")
+                check(result.shape == expected.shape, f"Keep all rows, including missing values. Expected shape {expected.shape}.")
+                check(result.index.equals(expected.index), "Keep the row labels from the file in the same order.")
+                check(list(result.columns) == list(expected.columns), "Keep all eight data columns in the original order.")
+                compare_columns(result, expected)
+
+
+            @test(priority=1)
+            def test_load():
+                """Exercise 1 - load_penguins reads the given file with rowid as the index"""
+                f = function("load_penguins")
+                df = original()
+                check_load(f("penguins.csv"), df)
+                sample = df.loc[[16, 5, 170, 83, 4, 240, 26, 310]]
+                with TemporaryDirectory() as folder:
+                    path = Path(folder) / "observations.csv"
+                    sample.to_csv(path)
+                    result = f(str(path))
+                    if isinstance(result, pd.DataFrame) and len(result) == len(df):
+                        raise AssertionError("The first file worked. Are you using the filename you were given?")
+                    check_load(result, sample)
+
+
+            @test(priority=2)
+            def test_known():
+                """Exercise 2 - known_sex keeps the rows where the sex is known"""
+                f = function("known_sex")
+                df = original()
+                for data in (df, df[df.year == 2007].iloc[::-1], df[df.sex.notna()]):
+                    expected = data[data.sex.notna()]
+                    result = f(data.copy())
+                    frame(result, "known_sex")
+                    check(list(result.columns) == list(df.columns), "The returned table should still have the original eight columns.")
+                    check(not result.sex.isna().any(), "There are still penguins with an unknown sex in the result.")
+                    check(len(result) == len(expected), f"Keep every penguin whose sex is known. Expected {len(expected)} rows.")
+                    check(result.index.equals(expected.index), "Keep the original row labels and the order of the remaining rows.")
+                    compare_columns(result, expected)
+
+
+            @test(priority=3)
+            def test_heaviest():
+                """Exercise 3 - heaviest_penguin returns the species, island and mass from the same row"""
+                f = function("heaviest_penguin")
+                for df in tables():
+                    row = df.loc[df.body_mass_g.idxmax()]
+                    try:
+                        result = f(df.copy())
+                    except (IndexError, KeyError) as err:
+                        if isinstance(err, IndexError) or (err.args and isinstance(err.args[0], Real)):
+                            raise AssertionError("Check which row you selected. A row label can differ from its position.") from None
+                        raise
+                    check(isinstance(result, tuple) and len(result) == 3,
+                          "Return a tuple with the species, island and mass, in that order.")
+                    species, island, mass = result
+                    check(isinstance(mass, Real), "The last item should be the body mass in grams.")
+                    if mass != row.body_mass_g and 0 <= row.name < len(df):
+                        other = df.iloc[row.name]
+                        if result == (other.species, other.island, other.body_mass_g):
+                            raise AssertionError("The label of the heaviest penguin is not its position in the table.")
+                    check(mass == row.body_mass_g, "Check the largest body mass in the table you were given.")
+                    check((species, island) == (row.species, row.island),
+                          "The mass is correct. Check the species and island of that same penguin.")
+
+
+            @test(priority=4)
+            def test_ratio():
+                """Exercise 4 - highest_bill_ratios returns the ten highest ratios in descending order"""
+                f = function("highest_bill_ratios")
+                for df in tables():
+                    ratios = df.bill_length_mm / df.bill_depth_mm
+                    expected = df.assign(bill_ratio=ratios).nlargest(10, "bill_ratio")
+                    result = f(df.copy())
+                    frame(result, "highest_bill_ratios")
+                    check("bill_ratio" in result, "The new column should be named 'bill_ratio'.")
+                    check(set(result.columns) == set(expected.columns), "Keep all original columns as well as 'bill_ratio'.")
+                    check(len(result) == 10, "Return the ten penguins with the highest bill ratios.")
+                    check(result.index.is_unique and result.index.isin(df.index).all(),
+                          "Keep the original row labels for the ten different penguins.")
+                    for label, ratio in result.bill_ratio.items():
+                        correct = ratios.loc[label]
+                        check(isinstance(ratio, Real) and abs(ratio - correct) <= 1e-6,
+                              f"Check the ratio for row {label}. Divide bill length by bill depth without rounding.")
+                    check(set(result.index) == set(expected.index), "Check that the ten rows have the largest ratios in the given table.")
+                    check(result.index.equals(expected.index), "The ten penguins are correct. Put the largest ratio first.")
+                    compare_columns(result, expected)
+
+
+            @test(priority=5)
+            def test_means():
+                """Exercise 5 - species_averages gives both averages for each species"""
+                f = function("species_averages")
+                for df in tables():
+                    columns = ["flipper_length_mm", "body_mass_g"]
+                    expected = df.groupby("species")[columns].mean()
+                    result = f(df.copy())
+                    frame(result, "species_averages")
+                    check("species" not in result.columns, "Use species as the index of the resulting DataFrame.")
+                    check(list(result.columns) == columns, "The columns should be flipper_length_mm and body_mass_g, in that order.")
+                    check(result.index.is_unique and set(result.index) == set(expected.index),
+                          "Use one row per species that occurs in the given table.")
+                    for species in expected.index:
+                        for column in columns:
+                            actual = result.loc[species, column]
+                            check(isinstance(actual, Real) and abs(actual - expected.loc[species, column]) <= 1e-6,
+                                  f"Check the mean of '{column}' for {species}. Use the given rows and leave the mean unrounded.")
+
+        'extra_practice_biTest.py': |
+            """Music library. Test each function with fresh data and check the original
+            dictionary separately from the messages a student prints.
+            """
+            from collections import Counter
+            from copy import deepcopy
+            from numbers import Real
+
+            from checkpy import getFunction, getModule, passed, test
+            from checkpy.entities.exception import SourceException
+
+
+            def check(ok, message):
+                if not ok:
+                    raise AssertionError(message)
+
+
+            def function(name):
+                check(callable(vars(getModule()).get(name)), f"The function {name} has not been defined yet.")
+                return getFunction(name)
+
+
+            def library():
+                return {
+                    "Clouds": {
+                        "Mirrors": {"year": 2021, "tracks": [("Ash", 90), ("Storm", 188)]},
+                        "Rain": {"year": 2008, "tracks": [("Sea", 401), ("Late", 198)]},
+                        "Sky": {"year": 2013, "tracks": [("White", 220)]},
+                    },
+                    "June": {
+                        "Mirrors": {"year": 2015, "tracks": [("Ash", 90), ("Sand", 245)]},
+                        "Day": {"year": 2017, "tracks": [("Light", 121)]},
+                    },
+                }
+
+
+            def expect_line(f, value, text):
+                printed = " ".join(f.printOutput.split())
+                if not printed and isinstance(value, str):
+                    raise AssertionError("Your function returned a string. It should print the message.")
+                check(printed, f"{f.name} should print a message.")
+                check(printed == text, f"Check the message. Expected {text}")
+                check(value is None, f"{f.name} should not return a value.")
+
+
+            def call_missing(f, *args):
+                try:
+                    return f(*args)
+                except SourceException as error:
+                    if isinstance(getattr(error, "_exception", None), KeyError):
+                        raise AssertionError("What should happen if the requested name is missing from the dictionary?") from None
+                    raise
+
+
+            @test(priority=1)
+            def test_hipster():
+                """Exercise 1 - hipster_search prints the earliest album by the given artist"""
+                f = function("hipster_search")
+                for artist, album in [("Clouds", "Rain"), ("June", "Mirrors")]:
+                    data = library()
+                    result = f(data, artist)
+                    check(data == library(), "Looking up an album should leave the library unchanged.")
+                    if artist == "Clouds" and "Mirrors" in f.printOutput:
+                        raise AssertionError("Mirrors came out in 2021 and Rain in 2008. Check the release years.")
+                    expect_line(f, result, f"{artist}? I only really like {album}.")
+
+
+            @passed(test_hipster, priority=2)
+            def test_unknown():
+                """Exercise 1 - hipster_search also handles an artist who is missing"""
+                f = getFunction("hipster_search")
+                for name in ("Autumn", "Cloud"):
+                    data = library()
+                    value = call_missing(f, data, name)
+                    expect_line(f, value, f"{name}? Yeah, I knew them before they were mainstream.")
+                    check(data == library(), "Looking up an unknown artist should leave the library unchanged.")
+
+
+            def alternate():
+                data = library()
+                del data["Clouds"]["Rain"]
+                data["June"]["Day"]["tracks"].append(("Winter", 320))
+                return data
+
+
+            def all_tracks(data):
+                return [(artist, album, title, length)
+                        for artist, albums in data.items()
+                        for album, details in albums.items()
+                        for title, length in details["tracks"]]
+
+
+            @test(priority=3)
+            def test_list():
+                """Exercise 2 - list_all_tracks returns a list of four-item tuples in any order"""
+                f = function("list_all_tracks")
+                for original in (library(), alternate(), {}):
+                    data = deepcopy(original)
+                    expected = all_tracks(original)
+                    actual = f(data)
+                    check(data == original, "Listing the tracks should leave the library unchanged.")
+                    check(isinstance(actual, list), "Return a list of tuples, including an empty list for an empty library.")
+                    check(all(isinstance(t, tuple) and len(t) == 4 for t in actual),
+                          "Each track should be a tuple containing the artist, album, title and length.")
+                    check(len(actual) == len(expected), f"Expected {len(expected)} tracks. Include each track on every album where it occurs.")
+                    check(all(isinstance(t[3], Real) and all(isinstance(s, str) for s in t[:3]) for t in actual),
+                          "The first three items are names. The fourth item is the track length in seconds.")
+                    missing = Counter(expected) - Counter(actual)
+                    if missing:
+                        raise AssertionError(f"Check the artist, album, title and length. The tuple {next(iter(missing))!r} is missing.")
+
+
+            @test(priority=4)
+            def test_longest():
+                """Exercise 3 - longest_track returns the complete tuple for the longest track"""
+                f = function("longest_track")
+                for original, expected in [(library(), ("Clouds", "Rain", "Sea", 401)),
+                                           (alternate(), ("June", "Day", "Winter", 320))]:
+                    data = deepcopy(original)
+                    actual = f(data)
+                    check(data == original, "Finding the longest track should leave the library unchanged.")
+                    check(isinstance(actual, tuple) and len(actual) == 4,
+                          "Return one tuple containing the artist, album, track title and length.")
+                    check(actual[3] == expected[3], "Check the largest track length across all artists and albums.")
+                    check(actual == expected, "The length is correct. Check which artist, album and track it belongs to.")
+
+
+            @test(priority=5)
+            def test_add():
+                """Exercise 4 - add_new_track adds a tuple to the requested album in the original library"""
+                f = function("add_new_track")
+                for artist, album, title, length in [("June", "Mirrors", "Tide", 120), ("Clouds", "Sky", "Rainfall", 207)]:
+                    data = library()
+                    expected = deepcopy(data)
+                    expected[artist][album]["tracks"].append((title, length))
+                    result = f(data, artist, album, title, length)
+                    if data == library():
+                        if f.printOutput.strip() or result is not None:
+                            raise AssertionError("The original library is unchanged. Did the new track end up in the given dictionary?")
+                        raise AssertionError("Add the new track to the specified album in music_library.")
+                    check(data == expected,
+                          "Add (track_title, track_length) at the end of the requested album. Leave the other albums and tracks unchanged.")
+
+
+            @passed(test_add, priority=6)
+            def test_success():
+                """Exercise 4 - a successful addition prints the name of the new track"""
+                f = getFunction("add_new_track")
+                data = library()
+                result = f(data, "June", "Day", "High Sun", 230)
+                expect_line(f, result, "Added 'High Sun' to the library.")
+
+
+            @passed(test_add, priority=7)
+            def test_artist():
+                """Exercise 4 - a missing artist leaves the library unchanged"""
+                f = getFunction("add_new_track")
+                data = library()
+                result = call_missing(f, data, "July", "Day", "Summer", 163)
+                check(data == library(), "An unknown artist should leave the original library unchanged.")
+                expect_line(f, result, "Artist 'July' does not exist.")
+
+
+            @passed(test_add, priority=8)
+            def test_album():
+                """Exercise 4 - the album must belong to the requested artist"""
+                f = getFunction("add_new_track")
+                data = library()
+                result = call_missing(f, data, "Clouds", "Day", "Summer", 163)
+                check(data == library(), "Day exists for June, but Clouds has no album called Day. Leave the library unchanged.")
+                expect_line(f, result, "Album 'Day' does not exist.")
+
+
+            @passed(test_add, priority=9)
+            def test_duplicate():
+                """Exercise 4 - the same title on the same album is rejected, even with a different length"""
+                f = getFunction("add_new_track")
+                data = library()
+                f(data, "Clouds", "Sky", "Wind", 124)
+                expected = library()
+                expected["Clouds"]["Sky"]["tracks"].append(("Wind", 124))
+                check(data == expected, "The first call should add Wind to Sky.")
+                for length in (124, 201):
+                    result = f(data, "Clouds", "Sky", "Wind", length)
+                    check(data == expected, "Wind is already on Sky. A different length does not make it a new track.")
+                    expect_line(f, result, "Track 'Wind' already exists in 'Sky'.")
+
+
+            @passed(test_add, priority=10)
+            def test_other_album():
+                """Exercise 4 - the same title on a different album is allowed"""
+                f = getFunction("add_new_track")
+                for artist, album, title, length in [("June", "Day", "Sand", 245), ("June", "Mirrors", "Storm", 188)]:
+                    data = library()
+                    expected = library()
+                    expected[artist][album]["tracks"].append((title, length))
+                    value = f(data, artist, album, title, length)
+                    check(data == expected, f"'{title}' is on another album. It can still be added to '{album}' by {artist}.")
+                    expect_line(f, value, f"Added '{title}' to the library.")
+
+        'extra_practice_reference.csv': |
+            "rowid","species","island","bill_length_mm","bill_depth_mm","flipper_length_mm","body_mass_g","sex","year"
+            "1","Adelie","Torgersen",39.1,18.7,181,3750,"male",2007
+            "2","Adelie","Torgersen",39.5,17.4,186,3800,"female",2007
+            "3","Adelie","Torgersen",40.3,18,195,3250,"female",2007
+            "4","Adelie","Torgersen",NA,NA,NA,NA,NA,2007
+            "5","Adelie","Torgersen",36.7,19.3,193,3450,"female",2007
+            "6","Adelie","Torgersen",39.3,20.6,190,3650,"male",2007
+            "7","Adelie","Torgersen",38.9,17.8,181,3625,"female",2007
+            "8","Adelie","Torgersen",39.2,19.6,195,4675,"male",2007
+            "9","Adelie","Torgersen",34.1,18.1,193,3475,NA,2007
+            "10","Adelie","Torgersen",42,20.2,190,4250,NA,2007
+            "11","Adelie","Torgersen",37.8,17.1,186,3300,NA,2007
+            "12","Adelie","Torgersen",37.8,17.3,180,3700,NA,2007
+            "13","Adelie","Torgersen",41.1,17.6,182,3200,"female",2007
+            "14","Adelie","Torgersen",38.6,21.2,191,3800,"male",2007
+            "15","Adelie","Torgersen",34.6,21.1,198,4400,"male",2007
+            "16","Adelie","Torgersen",36.6,17.8,185,3700,"female",2007
+            "17","Adelie","Torgersen",38.7,19,195,3450,"female",2007
+            "18","Adelie","Torgersen",42.5,20.7,197,4500,"male",2007
+            "19","Adelie","Torgersen",34.4,18.4,184,3325,"female",2007
+            "20","Adelie","Torgersen",46,21.5,194,4200,"male",2007
+            "21","Adelie","Biscoe",37.8,18.3,174,3400,"female",2007
+            "22","Adelie","Biscoe",37.7,18.7,180,3600,"male",2007
+            "23","Adelie","Biscoe",35.9,19.2,189,3800,"female",2007
+            "24","Adelie","Biscoe",38.2,18.1,185,3950,"male",2007
+            "25","Adelie","Biscoe",38.8,17.2,180,3800,"male",2007
+            "26","Adelie","Biscoe",35.3,18.9,187,3800,"female",2007
+            "27","Adelie","Biscoe",40.6,18.6,183,3550,"male",2007
+            "28","Adelie","Biscoe",40.5,17.9,187,3200,"female",2007
+            "29","Adelie","Biscoe",37.9,18.6,172,3150,"female",2007
+            "30","Adelie","Biscoe",40.5,18.9,180,3950,"male",2007
+            "31","Adelie","Dream",39.5,16.7,178,3250,"female",2007
+            "32","Adelie","Dream",37.2,18.1,178,3900,"male",2007
+            "33","Adelie","Dream",39.5,17.8,188,3300,"female",2007
+            "34","Adelie","Dream",40.9,18.9,184,3900,"male",2007
+            "35","Adelie","Dream",36.4,17,195,3325,"female",2007
+            "36","Adelie","Dream",39.2,21.1,196,4150,"male",2007
+            "37","Adelie","Dream",38.8,20,190,3950,"male",2007
+            "38","Adelie","Dream",42.2,18.5,180,3550,"female",2007
+            "39","Adelie","Dream",37.6,19.3,181,3300,"female",2007
+            "40","Adelie","Dream",39.8,19.1,184,4650,"male",2007
+            "41","Adelie","Dream",36.5,18,182,3150,"female",2007
+            "42","Adelie","Dream",40.8,18.4,195,3900,"male",2007
+            "43","Adelie","Dream",36,18.5,186,3100,"female",2007
+            "44","Adelie","Dream",44.1,19.7,196,4400,"male",2007
+            "45","Adelie","Dream",37,16.9,185,3000,"female",2007
+            "46","Adelie","Dream",39.6,18.8,190,4600,"male",2007
+            "47","Adelie","Dream",41.1,19,182,3425,"male",2007
+            "48","Adelie","Dream",37.5,18.9,179,2975,NA,2007
+            "49","Adelie","Dream",36,17.9,190,3450,"female",2007
+            "50","Adelie","Dream",42.3,21.2,191,4150,"male",2007
+            "51","Adelie","Biscoe",39.6,17.7,186,3500,"female",2008
+            "52","Adelie","Biscoe",40.1,18.9,188,4300,"male",2008
+            "53","Adelie","Biscoe",35,17.9,190,3450,"female",2008
+            "54","Adelie","Biscoe",42,19.5,200,4050,"male",2008
+            "55","Adelie","Biscoe",34.5,18.1,187,2900,"female",2008
+            "56","Adelie","Biscoe",41.4,18.6,191,3700,"male",2008
+            "57","Adelie","Biscoe",39,17.5,186,3550,"female",2008
+            "58","Adelie","Biscoe",40.6,18.8,193,3800,"male",2008
+            "59","Adelie","Biscoe",36.5,16.6,181,2850,"female",2008
+            "60","Adelie","Biscoe",37.6,19.1,194,3750,"male",2008
+            "61","Adelie","Biscoe",35.7,16.9,185,3150,"female",2008
+            "62","Adelie","Biscoe",41.3,21.1,195,4400,"male",2008
+            "63","Adelie","Biscoe",37.6,17,185,3600,"female",2008
+            "64","Adelie","Biscoe",41.1,18.2,192,4050,"male",2008
+            "65","Adelie","Biscoe",36.4,17.1,184,2850,"female",2008
+            "66","Adelie","Biscoe",41.6,18,192,3950,"male",2008
+            "67","Adelie","Biscoe",35.5,16.2,195,3350,"female",2008
+            "68","Adelie","Biscoe",41.1,19.1,188,4100,"male",2008
+            "69","Adelie","Torgersen",35.9,16.6,190,3050,"female",2008
+            "70","Adelie","Torgersen",41.8,19.4,198,4450,"male",2008
+            "71","Adelie","Torgersen",33.5,19,190,3600,"female",2008
+            "72","Adelie","Torgersen",39.7,18.4,190,3900,"male",2008
+            "73","Adelie","Torgersen",39.6,17.2,196,3550,"female",2008
+            "74","Adelie","Torgersen",45.8,18.9,197,4150,"male",2008
+            "75","Adelie","Torgersen",35.5,17.5,190,3700,"female",2008
+            "76","Adelie","Torgersen",42.8,18.5,195,4250,"male",2008
+            "77","Adelie","Torgersen",40.9,16.8,191,3700,"female",2008
+            "78","Adelie","Torgersen",37.2,19.4,184,3900,"male",2008
+            "79","Adelie","Torgersen",36.2,16.1,187,3550,"female",2008
+            "80","Adelie","Torgersen",42.1,19.1,195,4000,"male",2008
+            "81","Adelie","Torgersen",34.6,17.2,189,3200,"female",2008
+            "82","Adelie","Torgersen",42.9,17.6,196,4700,"male",2008
+            "83","Adelie","Torgersen",36.7,18.8,187,3800,"female",2008
+            "84","Adelie","Torgersen",35.1,19.4,193,4200,"male",2008
+            "85","Adelie","Dream",37.3,17.8,191,3350,"female",2008
+            "86","Adelie","Dream",41.3,20.3,194,3550,"male",2008
+            "87","Adelie","Dream",36.3,19.5,190,3800,"male",2008
+            "88","Adelie","Dream",36.9,18.6,189,3500,"female",2008
+            "89","Adelie","Dream",38.3,19.2,189,3950,"male",2008
+            "90","Adelie","Dream",38.9,18.8,190,3600,"female",2008
+            "91","Adelie","Dream",35.7,18,202,3550,"female",2008
+            "92","Adelie","Dream",41.1,18.1,205,4300,"male",2008
+            "93","Adelie","Dream",34,17.1,185,3400,"female",2008
+            "94","Adelie","Dream",39.6,18.1,186,4450,"male",2008
+            "95","Adelie","Dream",36.2,17.3,187,3300,"female",2008
+            "96","Adelie","Dream",40.8,18.9,208,4300,"male",2008
+            "97","Adelie","Dream",38.1,18.6,190,3700,"female",2008
+            "98","Adelie","Dream",40.3,18.5,196,4350,"male",2008
+            "99","Adelie","Dream",33.1,16.1,178,2900,"female",2008
+            "100","Adelie","Dream",43.2,18.5,192,4100,"male",2008
+            "101","Adelie","Biscoe",35,17.9,192,3725,"female",2009
+            "102","Adelie","Biscoe",41,20,203,4725,"male",2009
+            "103","Adelie","Biscoe",37.7,16,183,3075,"female",2009
+            "104","Adelie","Biscoe",37.8,20,190,4250,"male",2009
+            "105","Adelie","Biscoe",37.9,18.6,193,2925,"female",2009
+            "106","Adelie","Biscoe",39.7,18.9,184,3550,"male",2009
+            "107","Adelie","Biscoe",38.6,17.2,199,3750,"female",2009
+            "108","Adelie","Biscoe",38.2,20,190,3900,"male",2009
+            "109","Adelie","Biscoe",38.1,17,181,3175,"female",2009
+            "110","Adelie","Biscoe",43.2,19,197,4775,"male",2009
+            "111","Adelie","Biscoe",38.1,16.5,198,3825,"female",2009
+            "112","Adelie","Biscoe",45.6,20.3,191,4600,"male",2009
+            "113","Adelie","Biscoe",39.7,17.7,193,3200,"female",2009
+            "114","Adelie","Biscoe",42.2,19.5,197,4275,"male",2009
+            "115","Adelie","Biscoe",39.6,20.7,191,3900,"female",2009
+            "116","Adelie","Biscoe",42.7,18.3,196,4075,"male",2009
+            "117","Adelie","Torgersen",38.6,17,188,2900,"female",2009
+            "118","Adelie","Torgersen",37.3,20.5,199,3775,"male",2009
+            "119","Adelie","Torgersen",35.7,17,189,3350,"female",2009
+            "120","Adelie","Torgersen",41.1,18.6,189,3325,"male",2009
+            "121","Adelie","Torgersen",36.2,17.2,187,3150,"female",2009
+            "122","Adelie","Torgersen",37.7,19.8,198,3500,"male",2009
+            "123","Adelie","Torgersen",40.2,17,176,3450,"female",2009
+            "124","Adelie","Torgersen",41.4,18.5,202,3875,"male",2009
+            "125","Adelie","Torgersen",35.2,15.9,186,3050,"female",2009
+            "126","Adelie","Torgersen",40.6,19,199,4000,"male",2009
+            "127","Adelie","Torgersen",38.8,17.6,191,3275,"female",2009
+            "128","Adelie","Torgersen",41.5,18.3,195,4300,"male",2009
+            "129","Adelie","Torgersen",39,17.1,191,3050,"female",2009
+            "130","Adelie","Torgersen",44.1,18,210,4000,"male",2009
+            "131","Adelie","Torgersen",38.5,17.9,190,3325,"female",2009
+            "132","Adelie","Torgersen",43.1,19.2,197,3500,"male",2009
+            "133","Adelie","Dream",36.8,18.5,193,3500,"female",2009
+            "134","Adelie","Dream",37.5,18.5,199,4475,"male",2009
+            "135","Adelie","Dream",38.1,17.6,187,3425,"female",2009
+            "136","Adelie","Dream",41.1,17.5,190,3900,"male",2009
+            "137","Adelie","Dream",35.6,17.5,191,3175,"female",2009
+            "138","Adelie","Dream",40.2,20.1,200,3975,"male",2009
+            "139","Adelie","Dream",37,16.5,185,3400,"female",2009
+            "140","Adelie","Dream",39.7,17.9,193,4250,"male",2009
+            "141","Adelie","Dream",40.2,17.1,193,3400,"female",2009
+            "142","Adelie","Dream",40.6,17.2,187,3475,"male",2009
+            "143","Adelie","Dream",32.1,15.5,188,3050,"female",2009
+            "144","Adelie","Dream",40.7,17,190,3725,"male",2009
+            "145","Adelie","Dream",37.3,16.8,192,3000,"female",2009
+            "146","Adelie","Dream",39,18.7,185,3650,"male",2009
+            "147","Adelie","Dream",39.2,18.6,190,4250,"male",2009
+            "148","Adelie","Dream",36.6,18.4,184,3475,"female",2009
+            "149","Adelie","Dream",36,17.8,195,3450,"female",2009
+            "150","Adelie","Dream",37.8,18.1,193,3750,"male",2009
+            "151","Adelie","Dream",36,17.1,187,3700,"female",2009
+            "152","Adelie","Dream",41.5,18.5,201,4000,"male",2009
+            "153","Gentoo","Biscoe",46.1,13.2,211,4500,"female",2007
+            "154","Gentoo","Biscoe",50,16.3,230,5700,"male",2007
+            "155","Gentoo","Biscoe",48.7,14.1,210,4450,"female",2007
+            "156","Gentoo","Biscoe",50,15.2,218,5700,"male",2007
+            "157","Gentoo","Biscoe",47.6,14.5,215,5400,"male",2007
+            "158","Gentoo","Biscoe",46.5,13.5,210,4550,"female",2007
+            "159","Gentoo","Biscoe",45.4,14.6,211,4800,"female",2007
+            "160","Gentoo","Biscoe",46.7,15.3,219,5200,"male",2007
+            "161","Gentoo","Biscoe",43.3,13.4,209,4400,"female",2007
+            "162","Gentoo","Biscoe",46.8,15.4,215,5150,"male",2007
+            "163","Gentoo","Biscoe",40.9,13.7,214,4650,"female",2007
+            "164","Gentoo","Biscoe",49,16.1,216,5550,"male",2007
+            "165","Gentoo","Biscoe",45.5,13.7,214,4650,"female",2007
+            "166","Gentoo","Biscoe",48.4,14.6,213,5850,"male",2007
+            "167","Gentoo","Biscoe",45.8,14.6,210,4200,"female",2007
+            "168","Gentoo","Biscoe",49.3,15.7,217,5850,"male",2007
+            "169","Gentoo","Biscoe",42,13.5,210,4150,"female",2007
+            "170","Gentoo","Biscoe",49.2,15.2,221,6300,"male",2007
+            "171","Gentoo","Biscoe",46.2,14.5,209,4800,"female",2007
+            "172","Gentoo","Biscoe",48.7,15.1,222,5350,"male",2007
+            "173","Gentoo","Biscoe",50.2,14.3,218,5700,"male",2007
+            "174","Gentoo","Biscoe",45.1,14.5,215,5000,"female",2007
+            "175","Gentoo","Biscoe",46.5,14.5,213,4400,"female",2007
+            "176","Gentoo","Biscoe",46.3,15.8,215,5050,"male",2007
+            "177","Gentoo","Biscoe",42.9,13.1,215,5000,"female",2007
+            "178","Gentoo","Biscoe",46.1,15.1,215,5100,"male",2007
+            "179","Gentoo","Biscoe",44.5,14.3,216,4100,NA,2007
+            "180","Gentoo","Biscoe",47.8,15,215,5650,"male",2007
+            "181","Gentoo","Biscoe",48.2,14.3,210,4600,"female",2007
+            "182","Gentoo","Biscoe",50,15.3,220,5550,"male",2007
+            "183","Gentoo","Biscoe",47.3,15.3,222,5250,"male",2007
+            "184","Gentoo","Biscoe",42.8,14.2,209,4700,"female",2007
+            "185","Gentoo","Biscoe",45.1,14.5,207,5050,"female",2007
+            "186","Gentoo","Biscoe",59.6,17,230,6050,"male",2007
+            "187","Gentoo","Biscoe",49.1,14.8,220,5150,"female",2008
+            "188","Gentoo","Biscoe",48.4,16.3,220,5400,"male",2008
+            "189","Gentoo","Biscoe",42.6,13.7,213,4950,"female",2008
+            "190","Gentoo","Biscoe",44.4,17.3,219,5250,"male",2008
+            "191","Gentoo","Biscoe",44,13.6,208,4350,"female",2008
+            "192","Gentoo","Biscoe",48.7,15.7,208,5350,"male",2008
+            "193","Gentoo","Biscoe",42.7,13.7,208,3950,"female",2008
+            "194","Gentoo","Biscoe",49.6,16,225,5700,"male",2008
+            "195","Gentoo","Biscoe",45.3,13.7,210,4300,"female",2008
+            "196","Gentoo","Biscoe",49.6,15,216,4750,"male",2008
+            "197","Gentoo","Biscoe",50.5,15.9,222,5550,"male",2008
+            "198","Gentoo","Biscoe",43.6,13.9,217,4900,"female",2008
+            "199","Gentoo","Biscoe",45.5,13.9,210,4200,"female",2008
+            "200","Gentoo","Biscoe",50.5,15.9,225,5400,"male",2008
+            "201","Gentoo","Biscoe",44.9,13.3,213,5100,"female",2008
+            "202","Gentoo","Biscoe",45.2,15.8,215,5300,"male",2008
+            "203","Gentoo","Biscoe",46.6,14.2,210,4850,"female",2008
+            "204","Gentoo","Biscoe",48.5,14.1,220,5300,"male",2008
+            "205","Gentoo","Biscoe",45.1,14.4,210,4400,"female",2008
+            "206","Gentoo","Biscoe",50.1,15,225,5000,"male",2008
+            "207","Gentoo","Biscoe",46.5,14.4,217,4900,"female",2008
+            "208","Gentoo","Biscoe",45,15.4,220,5050,"male",2008
+            "209","Gentoo","Biscoe",43.8,13.9,208,4300,"female",2008
+            "210","Gentoo","Biscoe",45.5,15,220,5000,"male",2008
+            "211","Gentoo","Biscoe",43.2,14.5,208,4450,"female",2008
+            "212","Gentoo","Biscoe",50.4,15.3,224,5550,"male",2008
+            "213","Gentoo","Biscoe",45.3,13.8,208,4200,"female",2008
+            "214","Gentoo","Biscoe",46.2,14.9,221,5300,"male",2008
+            "215","Gentoo","Biscoe",45.7,13.9,214,4400,"female",2008
+            "216","Gentoo","Biscoe",54.3,15.7,231,5650,"male",2008
+            "217","Gentoo","Biscoe",45.8,14.2,219,4700,"female",2008
+            "218","Gentoo","Biscoe",49.8,16.8,230,5700,"male",2008
+            "219","Gentoo","Biscoe",46.2,14.4,214,4650,NA,2008
+            "220","Gentoo","Biscoe",49.5,16.2,229,5800,"male",2008
+            "221","Gentoo","Biscoe",43.5,14.2,220,4700,"female",2008
+            "222","Gentoo","Biscoe",50.7,15,223,5550,"male",2008
+            "223","Gentoo","Biscoe",47.7,15,216,4750,"female",2008
+            "224","Gentoo","Biscoe",46.4,15.6,221,5000,"male",2008
+            "225","Gentoo","Biscoe",48.2,15.6,221,5100,"male",2008
+            "226","Gentoo","Biscoe",46.5,14.8,217,5200,"female",2008
+            "227","Gentoo","Biscoe",46.4,15,216,4700,"female",2008
+            "228","Gentoo","Biscoe",48.6,16,230,5800,"male",2008
+            "229","Gentoo","Biscoe",47.5,14.2,209,4600,"female",2008
+            "230","Gentoo","Biscoe",51.1,16.3,220,6000,"male",2008
+            "231","Gentoo","Biscoe",45.2,13.8,215,4750,"female",2008
+            "232","Gentoo","Biscoe",45.2,16.4,223,5950,"male",2008
+            "233","Gentoo","Biscoe",49.1,14.5,212,4625,"female",2009
+            "234","Gentoo","Biscoe",52.5,15.6,221,5450,"male",2009
+            "235","Gentoo","Biscoe",47.4,14.6,212,4725,"female",2009
+            "236","Gentoo","Biscoe",50,15.9,224,5350,"male",2009
+            "237","Gentoo","Biscoe",44.9,13.8,212,4750,"female",2009
+            "238","Gentoo","Biscoe",50.8,17.3,228,5600,"male",2009
+            "239","Gentoo","Biscoe",43.4,14.4,218,4600,"female",2009
+            "240","Gentoo","Biscoe",51.3,14.2,218,5300,"male",2009
+            "241","Gentoo","Biscoe",47.5,14,212,4875,"female",2009
+            "242","Gentoo","Biscoe",52.1,17,230,5550,"male",2009
+            "243","Gentoo","Biscoe",47.5,15,218,4950,"female",2009
+            "244","Gentoo","Biscoe",52.2,17.1,228,5400,"male",2009
+            "245","Gentoo","Biscoe",45.5,14.5,212,4750,"female",2009
+            "246","Gentoo","Biscoe",49.5,16.1,224,5650,"male",2009
+            "247","Gentoo","Biscoe",44.5,14.7,214,4850,"female",2009
+            "248","Gentoo","Biscoe",50.8,15.7,226,5200,"male",2009
+            "249","Gentoo","Biscoe",49.4,15.8,216,4925,"male",2009
+            "250","Gentoo","Biscoe",46.9,14.6,222,4875,"female",2009
+            "251","Gentoo","Biscoe",48.4,14.4,203,4625,"female",2009
+            "252","Gentoo","Biscoe",51.1,16.5,225,5250,"male",2009
+            "253","Gentoo","Biscoe",48.5,15,219,4850,"female",2009
+            "254","Gentoo","Biscoe",55.9,17,228,5600,"male",2009
+            "255","Gentoo","Biscoe",47.2,15.5,215,4975,"female",2009
+            "256","Gentoo","Biscoe",49.1,15,228,5500,"male",2009
+            "257","Gentoo","Biscoe",47.3,13.8,216,4725,NA,2009
+            "258","Gentoo","Biscoe",46.8,16.1,215,5500,"male",2009
+            "259","Gentoo","Biscoe",41.7,14.7,210,4700,"female",2009
+            "260","Gentoo","Biscoe",53.4,15.8,219,5500,"male",2009
+            "261","Gentoo","Biscoe",43.3,14,208,4575,"female",2009
+            "262","Gentoo","Biscoe",48.1,15.1,209,5500,"male",2009
+            "263","Gentoo","Biscoe",50.5,15.2,216,5000,"female",2009
+            "264","Gentoo","Biscoe",49.8,15.9,229,5950,"male",2009
+            "265","Gentoo","Biscoe",43.5,15.2,213,4650,"female",2009
+            "266","Gentoo","Biscoe",51.5,16.3,230,5500,"male",2009
+            "267","Gentoo","Biscoe",46.2,14.1,217,4375,"female",2009
+            "268","Gentoo","Biscoe",55.1,16,230,5850,"male",2009
+            "269","Gentoo","Biscoe",44.5,15.7,217,4875,NA,2009
+            "270","Gentoo","Biscoe",48.8,16.2,222,6000,"male",2009
+            "271","Gentoo","Biscoe",47.2,13.7,214,4925,"female",2009
+            "272","Gentoo","Biscoe",NA,NA,NA,NA,NA,2009
+            "273","Gentoo","Biscoe",46.8,14.3,215,4850,"female",2009
+            "274","Gentoo","Biscoe",50.4,15.7,222,5750,"male",2009
+            "275","Gentoo","Biscoe",45.2,14.8,212,5200,"female",2009
+            "276","Gentoo","Biscoe",49.9,16.1,213,5400,"male",2009
+            "277","Chinstrap","Dream",46.5,17.9,192,3500,"female",2007
+            "278","Chinstrap","Dream",50,19.5,196,3900,"male",2007
+            "279","Chinstrap","Dream",51.3,19.2,193,3650,"male",2007
+            "280","Chinstrap","Dream",45.4,18.7,188,3525,"female",2007
+            "281","Chinstrap","Dream",52.7,19.8,197,3725,"male",2007
+            "282","Chinstrap","Dream",45.2,17.8,198,3950,"female",2007
+            "283","Chinstrap","Dream",46.1,18.2,178,3250,"female",2007
+            "284","Chinstrap","Dream",51.3,18.2,197,3750,"male",2007
+            "285","Chinstrap","Dream",46,18.9,195,4150,"female",2007
+            "286","Chinstrap","Dream",51.3,19.9,198,3700,"male",2007
+            "287","Chinstrap","Dream",46.6,17.8,193,3800,"female",2007
+            "288","Chinstrap","Dream",51.7,20.3,194,3775,"male",2007
+            "289","Chinstrap","Dream",47,17.3,185,3700,"female",2007
+            "290","Chinstrap","Dream",52,18.1,201,4050,"male",2007
+            "291","Chinstrap","Dream",45.9,17.1,190,3575,"female",2007
+            "292","Chinstrap","Dream",50.5,19.6,201,4050,"male",2007
+            "293","Chinstrap","Dream",50.3,20,197,3300,"male",2007
+            "294","Chinstrap","Dream",58,17.8,181,3700,"female",2007
+            "295","Chinstrap","Dream",46.4,18.6,190,3450,"female",2007
+            "296","Chinstrap","Dream",49.2,18.2,195,4400,"male",2007
+            "297","Chinstrap","Dream",42.4,17.3,181,3600,"female",2007
+            "298","Chinstrap","Dream",48.5,17.5,191,3400,"male",2007
+            "299","Chinstrap","Dream",43.2,16.6,187,2900,"female",2007
+            "300","Chinstrap","Dream",50.6,19.4,193,3800,"male",2007
+            "301","Chinstrap","Dream",46.7,17.9,195,3300,"female",2007
+            "302","Chinstrap","Dream",52,19,197,4150,"male",2007
+            "303","Chinstrap","Dream",50.5,18.4,200,3400,"female",2008
+            "304","Chinstrap","Dream",49.5,19,200,3800,"male",2008
+            "305","Chinstrap","Dream",46.4,17.8,191,3700,"female",2008
+            "306","Chinstrap","Dream",52.8,20,205,4550,"male",2008
+            "307","Chinstrap","Dream",40.9,16.6,187,3200,"female",2008
+            "308","Chinstrap","Dream",54.2,20.8,201,4300,"male",2008
+            "309","Chinstrap","Dream",42.5,16.7,187,3350,"female",2008
+            "310","Chinstrap","Dream",51,18.8,203,4100,"male",2008
+            "311","Chinstrap","Dream",49.7,18.6,195,3600,"male",2008
+            "312","Chinstrap","Dream",47.5,16.8,199,3900,"female",2008
+            "313","Chinstrap","Dream",47.6,18.3,195,3850,"female",2008
+            "314","Chinstrap","Dream",52,20.7,210,4800,"male",2008
+            "315","Chinstrap","Dream",46.9,16.6,192,2700,"female",2008
+            "316","Chinstrap","Dream",53.5,19.9,205,4500,"male",2008
+            "317","Chinstrap","Dream",49,19.5,210,3950,"male",2008
+            "318","Chinstrap","Dream",46.2,17.5,187,3650,"female",2008
+            "319","Chinstrap","Dream",50.9,19.1,196,3550,"male",2008
+            "320","Chinstrap","Dream",45.5,17,196,3500,"female",2008
+            "321","Chinstrap","Dream",50.9,17.9,196,3675,"female",2009
+            "322","Chinstrap","Dream",50.8,18.5,201,4450,"male",2009
+            "323","Chinstrap","Dream",50.1,17.9,190,3400,"female",2009
+            "324","Chinstrap","Dream",49,19.6,212,4300,"male",2009
+            "325","Chinstrap","Dream",51.5,18.7,187,3250,"male",2009
+            "326","Chinstrap","Dream",49.8,17.3,198,3675,"female",2009
+            "327","Chinstrap","Dream",48.1,16.4,199,3325,"female",2009
+            "328","Chinstrap","Dream",51.4,19,201,3950,"male",2009
+            "329","Chinstrap","Dream",45.7,17.3,193,3600,"female",2009
+            "330","Chinstrap","Dream",50.7,19.7,203,4050,"male",2009
+            "331","Chinstrap","Dream",42.5,17.3,187,3350,"female",2009
+            "332","Chinstrap","Dream",52.2,18.8,197,3450,"male",2009
+            "333","Chinstrap","Dream",45.2,16.6,191,3250,"female",2009
+            "334","Chinstrap","Dream",49.3,19.9,203,4050,"male",2009
+            "335","Chinstrap","Dream",50.2,18.8,202,3800,"male",2009
+            "336","Chinstrap","Dream",45.6,19.4,194,3525,"female",2009
+            "337","Chinstrap","Dream",51.9,19.5,206,3950,"male",2009
+            "338","Chinstrap","Dream",46.8,16.5,189,3650,"female",2009
+            "339","Chinstrap","Dream",45.7,17,195,3650,"female",2009
+            "340","Chinstrap","Dream",55.8,19.8,207,4000,"male",2009
+            "341","Chinstrap","Dream",43.5,18.1,202,3400,"female",2009
+            "342","Chinstrap","Dream",49.6,18.2,193,3775,"male",2009
+            "343","Chinstrap","Dream",50.8,19,210,4100,"male",2009
+            "344","Chinstrap","Dream",50.2,18.7,198,3775,"female",2009
