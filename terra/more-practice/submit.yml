@@ -1,5 +1,3 @@
-
-
 name: extra_practice
 exam: true
 buttons:
@@ -9,6 +7,7 @@ buttons:
             print("\nend tests!")
     "Checkpy Pandas": |
             from checkpy.interactive import testOffline
+            import pandas as pd
             testOffline("extra_practice_pandas", "/home/pyodide", multiprocessing=False, silentMode=False)
             print("\nend tests!")
     "Checkpy built-ins": |

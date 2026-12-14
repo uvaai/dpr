@@ -7,6 +7,7 @@ buttons:
             print("\nend tests!")
     "Checkpy Pandas": |
             from checkpy.interactive import testOffline
+            import pandas as pd
             testOffline("dpr_practice_exam_pandas", "/home/pyodide", multiprocessing=False, silentMode=False)
             print("\nend tests!")
     "Checkpy built-ins": |
