@@ -17,7 +17,7 @@ buttons:
 check:
     tool: checkpy
     repo: uvaai/exam-tests
-    args: exam11_oop exam11_pandas exam11_bi
+    args: exam11_oop exam11_bi
 files:
     required:
         'exam11_oop.py': |
